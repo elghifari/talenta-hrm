@@ -10,8 +10,8 @@ Talenta HRM is in active development, starting with employee records, unit-based
 - Unit managers can read employees in units they have been granted access to.
 - Personnel includes a dashboard, employee records and Unit/Divisi management, with a collapsible two-level sidebar.
 - HR can review CSV imports, explicitly add missing Unit/Divisi references from the preview and preview again before confirming. Legacy `Cabang` CSV headers remain accepted.
-- Employee records include employment status and editable PKWT type. Document generation is not implemented.
-- HR can read compensation history separately from employee identity records.
+- Employee records include employment status and editable PKWT type. HR can prepare PKWT renewal drafts and generate them as DOCX documents.
+- HR can set salary components per employee with an effective date and review their history on the Gaji page. Amounts are only available to HR.
 - Employee and organization changes are audited. Active accounts with both HR and HR Manager roles can browse and filter the activity log.
 
 ## Local development
