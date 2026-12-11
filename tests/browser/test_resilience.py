@@ -33,13 +33,13 @@ def test_failed_read_retries_without_losing_session(page, login):
     expect(page.get_by_role("link", name="Pegawai Contoh Own", exact=True)).to_be_visible()
 
 
-def test_real_empty_hr_and_manager_states(page, live_server, login, db_call):
+def test_real_empty_hr_and_manager_states(page, live_server, login, logout, db_call):
     login(page, "manager")
     db_call(lambda: UnitAccess.objects.all().delete())
     page.reload()
     expect(page.get_by_text("Belum ada pegawai", exact=True)).to_be_visible()
     expect(page.get_by_text("Akses baca saja.", exact=False)).to_be_visible()
-    page.get_by_role("button", name="Keluar", exact=True).click()
+    logout(page)
     login(page)
     db_call(lambda: EmployeeAssignment.objects.all().delete())
     db_call(lambda: Employee.objects.all().delete())
