@@ -23,9 +23,14 @@ export function EmployeeForm({ employee }: { employee?: Employee }) {
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => { setDirty(dirty); return () => setDirty(false); }, [setDirty, dirty]);
   useEffect(() => () => { alive.current = false; controller.current.abort(); }, []);
+  const focusField = useRef<string | null>(null);
+  // Focus after the render that re-enables the fields; a disabled input ignores focus().
+  useEffect(() => {
+    if (busy || !focusField.current) return;
+    (form.current?.elements.namedItem(focusField.current) as HTMLElement | null)?.focus(); focusField.current = null;
+  }, [busy, errors]);
   function showErrors(next: Errors) {
-    setErrors(next);
-    requestAnimationFrame(() => { const field = Object.keys(next)[0]; if (field) (form.current?.elements.namedItem(field) as HTMLElement | null)?.focus(); });
+    setErrors(next); focusField.current = Object.keys(next)[0] ?? null;
   }
   async function submit(event: FormEvent) {
     event.preventDefault(); if (busy || confirmed || uncertain) return;
