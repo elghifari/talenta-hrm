@@ -4,6 +4,7 @@ from organization.models import Branch, Division
 ACTIONS = {
     "employee.created": "Pegawai ditambahkan",
     "employee.updated": "Data pegawai diubah",
+    "compensation.changed": "Gaji pegawai diubah",
     "branch.created": "Unit ditambahkan",
     "branch.updated": "Unit diubah",
     "division.created": "Divisi ditambahkan",
@@ -19,6 +20,15 @@ TARGETS = {
     "branch": (Branch, "name"),
     "division": (Division, "name"),
 }
+
+
+# Salary events target the employee; their changes are never presented.
+KINDS = {"compensation": "employee"}
+
+
+def kind_of(action):
+    kind = action.split(".")[0]
+    return KINDS.get(kind, kind)
 
 
 def safe_changes(event):
@@ -42,13 +52,13 @@ def present_events(events):
         ids = {
             event.target_id
             for event in events
-            if event.action in ACTIONS and event.action.split(".")[0] == kind
+            if event.action in ACTIONS and kind_of(event.action) == kind
         }
         if ids:
             labels[kind] = dict(model.objects.filter(pk__in=ids).values_list("pk", field))
     result = []
     for event in events:
-        kind = event.action.split(".")[0] if event.action in ACTIONS else "unknown"
+        kind = kind_of(event.action) if event.action in ACTIONS else "unknown"
         result.append(
             {
                 "id": event.pk,

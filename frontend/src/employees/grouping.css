@@ -19,6 +19,9 @@ select:focus-visible, .grouped-record-table:focus-visible { outline: 3px solid #
 .employee-table .employee-data-row td { vertical-align: middle; }
 .employee-table .employee-data-row td a { display: flex; align-items: center; min-height: 44px; padding: 0; }
 .employee-table .employee-data-row:hover td { background: #f7f9fb; }
+.employee-table .employee-amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.employee-table .employee-open { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #25496a; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+.employee-table .employee-open:hover { color: #163049; }
 .employee-table .employee-group td { padding: 0; border-bottom: 1px solid #cbd4dd; background: #dce8f4; max-width: none; }
 .employee-group button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 0; padding: 12px 16px; text-align: left; color: #163049; background: transparent; }
 .employee-group.branch button:hover { background: #cfdeed; }
@@ -87,4 +90,5 @@ select:focus-visible, .grouped-record-table:focus-visible { outline: 3px solid #
   .employee-table td a { padding: 0; min-height: 44px; }
   .employee-table .employee-group td { padding: 0; }
   .employee-table .employee-data-row td a { align-items: flex-start; }
+  .employee-table .employee-amount { text-align: left; }
 }

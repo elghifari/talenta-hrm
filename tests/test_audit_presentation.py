@@ -97,6 +97,7 @@ def test_known_unknown_and_historical_targets_are_batched(
         "branch": branch.pk,
         "division": division.pk,
         "contract": uuid4(),
+        "compensation": employee.pk,
     }
     for action in ACTIONS:
         AuditEvent.objects.create(

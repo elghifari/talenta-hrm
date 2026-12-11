@@ -1,0 +1,11 @@
+.salary-dialog { width: min(640px, calc(100% - 32px)); }
+.salary-dialog-code { margin: 2px 0 0; color: #526171; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.salary-dialog h3 { margin: 0 0 12px; color: #163049; font-size: .95rem; }
+.salary-current { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; margin-bottom: 24px; }
+.salary-current dd { text-align: right; font-variant-numeric: tabular-nums; }
+.salary-form { min-width: 0; border: 0; border-top: 1px solid #cbd4dd; margin: 0 0 8px; padding: 16px 0 0; }
+.salary-form legend { padding-right: 12px; font-size: .9rem; font-weight: 600; color: #163049; }
+.salary-history th:first-child { width: auto; }
+.salary-history th, .salary-history td { padding: 8px 12px; }
+.salary-amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 680px) { .salary-current { display: grid; } .salary-current dt { margin: 0; } .salary-current dd { margin: 0; } .salary-amount { text-align: left; } .salary-history td { padding: 2px 0; } .salary-history tr { padding: 8px 0; } }

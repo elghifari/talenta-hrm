@@ -8,6 +8,7 @@ export function Breadcrumbs() {
   const crumbs: Crumb[] = [{ label: 'Personnel', ...(pathname !== '/personnel' ? { to: '/personnel' } : {}) }];
   if (pathname === '/personnel/activity') crumbs.push({ label: 'Log aktivitas' });
   else if (pathname === '/employees/groups') crumbs.push({ label: 'Unit & Divisi' });
+  else if (pathname === '/personnel/salary') crumbs.push({ label: 'Gaji' });
   else if (pathname !== '/personnel') {
     crumbs.push({ label: 'Data pegawai', ...(pathname !== '/employees' ? { to: '/employees' } : {}) });
     if (pathname === '/employees/new') crumbs.push({ label: 'Tambah pegawai' });
